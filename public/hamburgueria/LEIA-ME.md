@@ -16,7 +16,7 @@ Edite o objeto `CONFIG`, no início de `index.html`, para trocar cardápio, hor�
 
 A abertura usa a filmagem [Person Making Hamburger, de Los Muertos Crew](https://www.pexels.com/video/person-making-hamburger-8477404/), disponibilizada sob a [licença Pexels](https://www.pexels.com/license/). Os dois vídeos contêm os mesmos 223 quadros da tomada original, com cerca de 9,3 segundos. A edição ajusta o enquadramento para desktop e acompanha as mãos no corte vertical. A vitrine do Brasa de Cebola usa a fotografia de referência fornecida na conversa.
 
-O campo `midiaFlow.abertura` informa a fração do vídeo que toca automaticamente e sua duração em segundos. Remova esse campo se a próxima mídia já começar na posição desmontada.
+Ao abrir a página, o vídeo aguarda no primeiro quadro. A rolagem controla a tomada inteira nos dois sentidos. O botão **Ver a montagem** reproduz o filme em um player separado.
 
 Para usar outros vídeos, inclusive exportações do Google Flow, substitua os vídeos em `assets/cena/` e atualize `CONFIG.midiaFlow.arquivos`. Os caminhos são relativos a `assets`, por exemplo `"cena/cena.mp4"`. Os quadros iniciais visíveis antes da decodificação usam `assets/hero.*` e `assets/hero-mobile.*`. Com mídia carregada, a rolagem controla o canvas. Movimento reduzido e economia de dados mostram o hambúrguer montado como imagem estática. A lista vazia mantém a imagem visível e dispensa as dependências do player.
 

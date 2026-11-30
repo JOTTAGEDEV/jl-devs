@@ -165,9 +165,9 @@ function hero() {
     h("canvas", { id: "cena", "aria-hidden": "true" }));
   const chapters = [
     ["Bancada", 0, 0],
-    ["Brioche", 0.10, 0.20],
-    ["Montagem", 0.30, 0.46],
-    ["Finalização", 0.68, 1],
+    ["Brioche", 0.25, 0.34],
+    ["Montagem", 0.42, 0.55],
+    ["Finalização", 0.74, 1],
   ];
   const timeline = h("div", { class: "hero-timeline", "data-cena-timeline": "", hidden: true },
     h("div", { class: "hero-timeline__head" }, h("span", { class: "hero-timeline__cue" }, "Role para montar"),
