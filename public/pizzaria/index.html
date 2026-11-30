@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e5">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Domenica Pizzeria, uma pizzaria de bairro demonstrativa na Vila Mariana. Conheça as pizzas e acompanhe a primeira fatia.">
+  <title>Domenica Pizzeria · Pizza de bairro</title>
+  <link rel="icon" href="/pizzaria/assets/favicon.png">
+  <link rel="preload" href="/pizzaria/assets/dm-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/pizzaria/assets/estilo.css">
+  <script defer src="/pizzaria/assets/cena-video.js"></script>
+  <script defer src="/pizzaria/assets/domenica.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabeca"><div class="wrap topo">
+  <a class="marca" href="#hero" aria-label="Domenica Pizzeria, início">Domenica<span>pizzeria</span></a>
+  <nav id="nav" aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a href="#forno">O forno</a><a href="#visite">Visite</a></nav>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
+  <button type="button" class="btn pedido" data-pedido>Meu pedido<span class="contador"></span></button>
+</div></header>
+<main id="conteudo">
+<section id="hero" aria-labelledby="abertura-titulo">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="local">Vila Mariana <span aria-hidden="true">/</span> São Paulo</p>
+      <h1 id="abertura-titulo">A primeira <br><em>fatia.</em></h1>
+      <p class="intro">Massa de longa fermentação, borda tostada e uma mesa para dividir a pizza.</p>
+      <div class="hero-actions"><a class="btn" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a><button id="abrir-filme" class="link-filme" type="button"><span class="play" aria-hidden="true">▶</span> Ver o filme</button></div>
+    </div>
+    <figure class="filme">
+      <div class="hero-media">
+        <picture><source media="(max-width: 900px)" srcset="/pizzaria/assets/cena/cena-poster-retrato.webp"><img src="/pizzaria/assets/cena/cena-poster.webp" width="1000" height="1250" fetchpriority="high" alt="Margherita sobre a tábua, pronta para servir"></picture>
+        <canvas id="cena" aria-hidden="true"></canvas>
+      </div>
+      <figcaption><span>Margherita da casa</span><span data-cena-timeline hidden><span class="cue">Role para servir ↓</span><span class="trilho" role="progressbar" aria-label="Progresso do filme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-cena-progresso></i></span><button class="pause" data-cena-toggle hidden type="button">Pausar animação</button></span></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="cardapio" class="menu bloco" aria-labelledby="menu-titulo"><div class="wrap">
+  <div class="titulo-menu"><h2 id="menu-titulo">Nosso <em>cardápio.</em></h2><p>Pizzas individuais de 30 cm.</p></div>
+  <div class="menu-grid"><figure class="destaque"><img src="/pizzaria/assets/margherita.webp" width="900" height="750" loading="lazy" alt="Pizza Margherita com molho de tomate, mozzarella e folhas de manjericão"><figcaption>Margherita <i>da casa</i></figcaption></figure>
+    <div class="carta">
+      <div class="filtros" aria-label="Filtrar cardápio"><button type="button" aria-pressed="true" data-grupo="pizzas">Pizzas</button><button type="button" aria-pressed="false" data-grupo="entradas">Entradas</button><button type="button" aria-pressed="false" data-grupo="bebidas">Bebidas</button><button type="button" aria-pressed="false" data-grupo="doces">Doces</button></div>
+      <div id="itens"></div><noscript><p>Margherita — R$ 54. Calabresa — R$ 58. Cogumelos — R$ 62. Ative o JavaScript para explorar as demais categorias e simular um pedido.</p></noscript>
+    </div>
+  </div>
+</div></section>
+<section id="forno" class="forno" aria-labelledby="forno-titulo"><div class="wrap forno-grid">
+  <div><h2 id="forno-titulo">O tempo <br><em>da massa.</em></h2><p>A massa descansa por 48 horas. Na bancada, o pizzaiolo abre cada disco à mão e deixa as bordas mais altas. No forno quente, elas crescem e ganham as pintas tostadas da casa.</p></div>
+  <img src="/pizzaria/assets/forno.webp" width="1400" height="788" loading="lazy" alt="Pizzaiolo conduzindo a pizza da bancada para o forno com uma pá">
+</div></section>
+<section id="visite" class="visite bloco" aria-labelledby="visite-titulo"><div class="wrap visita-grid">
+  <img src="/pizzaria/assets/salao.webp" width="1200" height="800" loading="lazy" alt="Mesa de pizzaria com toalha xadrez vermelha e duas cadeiras de madeira">
+  <div><h2 id="visite-titulo">À <em>mesa.</em></h2><p class="bairro">Vila Mariana, São Paulo</p>
+    <dl><div><dt>Terça a quinta</dt><dd>18h — 22h30</dd></div><div><dt>Sexta e sábado</dt><dd>18h — 23h30</dd></div><div><dt>Domingo</dt><dd>18h — 22h</dd></div><div><dt>Segunda</dt><dd>Fechado</dd></div></dl>
+    <a class="texto-link" href="https://www.google.com/maps/search/?api=1&amp;query=Vila+Mariana+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver bairro no mapa ↗</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap rodape"><div><a class="marca" href="#hero">Domenica<span>pizzeria</span></a><p>Pizzaria demonstrativa · São Paulo</p></div><div class="credito"><p>Desenvolvido pela JL Devs</p><a class="btn" href="https://jldevs.online/" target="_blank" rel="noopener">Visitar a JL Devs ↗</a></div></div></footer>
+<dialog id="filme" aria-labelledby="filme-titulo"><div class="dialog-top"><h2 id="filme-titulo">A primeira fatia</h2><button type="button" data-fechar aria-label="Fechar filme">Fechar</button></div><video controls muted playsinline preload="none" aria-label="Filme da Margherita sendo servida"></video></dialog>
+<dialog id="pedido" aria-labelledby="pedido-titulo"><div class="dialog-top"><h2 id="pedido-titulo">Meu pedido</h2><button type="button" data-fechar>Fechar</button></div><p class="nota">Prévia demonstrativa. Nenhum pedido será enviado.</p><div id="sacola"></div><div class="resumo"><strong>Total</strong><output id="total" aria-live="polite"></output></div><button class="btn" type="button" id="voltar-cardapio">Voltar ao cardápio</button></dialog>
+</body></html>
