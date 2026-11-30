@@ -23,18 +23,21 @@
 </div></header>
 <main id="conteudo">
 <section id="hero" aria-labelledby="abertura-titulo">
-  <div class="hero-media">
-    <picture><source media="(max-width: 900px)" srcset="/pizzaria/assets/cena/cena-poster-retrato.webp"><img src="/pizzaria/assets/cena/cena-poster.webp" width="1000" height="1250" fetchpriority="high" alt="Margherita sobre a tábua, pronta para servir"></picture>
-    <canvas id="cena" aria-hidden="true"></canvas>
-  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="local">Vila Mariana <span aria-hidden="true">/</span> São Paulo</p>
-      <h1 id="abertura-titulo">A primeira <br><em>fatia.</em></h1>
-      <p class="intro">Massa de longa fermentação, borda tostada e uma mesa para dividir a pizza.</p>
+      <p class="local">Pizzaria de bairro <span aria-hidden="true">/</span> São Paulo</p>
+      <h1 id="abertura-titulo">Domenica <br><em>Pizzeria.</em></h1>
+      <p class="intro">Na Vila Mariana, nossa massa descansa por 48 horas antes de ganhar molho, manjericão e o calor da pedra.</p>
       <div class="hero-actions"><a class="btn" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a><button id="abrir-filme" class="link-filme" type="button"><span class="play" aria-hidden="true">▶</span> Ver o filme</button></div>
+      <a class="servico-casa" href="#visite">Terça a domingo, a partir das 18h <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="legenda-filme"><span>Margherita da casa</span><div data-cena-timeline hidden><span class="cue">Role para servir ↓</span><span class="trilho" role="progressbar" aria-label="Progresso do filme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-cena-progresso></i></span><button class="pause" data-cena-toggle hidden type="button">Pausar animação</button></div></div>
+    <figure class="filme">
+      <div class="hero-media">
+        <picture><source media="(max-width: 900px)" srcset="/pizzaria/assets/cena/cena-poster-retrato.webp"><img src="/pizzaria/assets/cena/cena-poster.webp" width="1000" height="1250" fetchpriority="high" alt="Margherita sobre a tábua, pronta para servir"></picture>
+        <canvas id="cena" aria-hidden="true"></canvas>
+      </div>
+      <figcaption><span>Margherita da casa</span><span data-cena-timeline hidden><span class="cue">Role para servir ↓</span><span class="trilho" role="progressbar" aria-label="Progresso do filme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-cena-progresso></i></span><button class="pause" data-cena-toggle hidden type="button">Pausar animação</button></span></figcaption>
+    </figure>
   </div>
 </section>
 <section id="cardapio" class="menu bloco" aria-labelledby="menu-titulo"><div class="wrap">
