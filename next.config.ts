@@ -38,6 +38,7 @@ const config: NextConfig = {
         { source: "/advocacia", destination: "/advocacia/index.html" },
         { source: "/estetica", destination: "/estetica/index.html" },
         { source: "/imobiliaria", destination: "/imobiliaria/index.html" },
+        { source: "/hamburgueria", destination: "/hamburgueria/index.html" },
         // páginas de SEO geradas por experimentos/seo-ramos/gerar.py
         { source: "/criacao-de-sites", destination: "/criacao-de-sites/index.html" },
         { source: "/site-para-pousada", destination: "/site-para-pousada/index.html" },

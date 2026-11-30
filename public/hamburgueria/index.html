@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1B1210">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Brasa Burger Club, hamburgueria demonstrativa em Pinheiros. Conheça o Brasa de Cebola e explore o cardápio da casa.">
+  <meta property="og:title" content="Brasa Burger Club | Hambúrguer na brasa em Pinheiros">
+  <meta property="og:description" content="Cardápio, horários e retirada no balcão da Brasa, uma hamburgueria demonstrativa de Pinheiros.">
+  <meta property="og:image" content="/hamburgueria/assets/hero.webp">
+  <title>Brasa Burger Club | Hambúrguer na brasa em Pinheiros</title>
+  <link rel="icon" href="/hamburgueria/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/hamburgueria/assets/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/hamburgueria/assets/hero.avif" as="image" type="image/avif" media="(min-width: 901px)">
+  <link rel="preload" href="/hamburgueria/assets/hero-mobile.avif" as="image" type="image/avif" media="(max-width: 900px)">
+  <link rel="stylesheet" href="/hamburgueria/assets/styles.css">
+  <link rel="stylesheet" href="/hamburgueria/assets/secoes.css">
+
+  <!-- Personalize os dados aqui. A lista de mídia corresponde à montagem local entregue no pacote. -->
+  <script>
+    const CONFIG = {
+      marca: "Brasa",
+      assinatura: "Burger Club",
+      bairro: "Pinheiros",
+      cidade: "São Paulo, SP",
+      endereco: "Rua dos Pinheiros",
+      timezone: "America/Sao_Paulo",
+      mapa: "https://www.google.com/maps/search/?api=1&query=Rua+dos+Pinheiros%2C+Pinheiros%2C+S%C3%A3o+Paulo",
+      email: "oi@brasaburger.example",
+      telefoneExemplo: "(11) 0000-0000",
+      demo: true,
+      pedido: {
+        whatsapp: "",
+        ifood: "https://www.ifood.com.br/",
+        retirada: "15 minutos",
+        entrega: "30 a 45 minutos",
+      },
+      horarios: [
+        { dias: [2, 3, 4], rotulo: "Terça a quinta", inicio: "18:00", fim: "23:00" },
+        { dias: [5, 6], rotulo: "Sexta e sábado", inicio: "18:00", fim: "00:00" },
+        { dias: [0], rotulo: "Domingo", inicio: "17:00", fim: "22:00" },
+        { dias: [1], rotulo: "Segunda", inicio: "", fim: "" },
+      ],
+      secoes: { fatos: true, destaque: true, cardapio: true, chapa: true, salao: true, pedir: true, visite: true, duvidas: true },
+      destaque: {
+        item: "brasa-duplo",
+        imagem: "/hamburgueria/assets/fotos/duplo-destaque.webp",
+        alt: "Brasa de Cebola com carne alta, cebola dourada e pão de gergelim",
+        ingredientes: ["Carne de 180 g na brasa", "Cebola dourada", "Tomate", "Picles", "Pão de gergelim"],
+      },
+      cardapio: [
+        { id: "burgers", nome: "Burgers", itens: [
+          { id: "brasa-duplo", nome: "Brasa de Cebola", texto: "Carne na brasa, 180 g, cebola dourada, tomate e picles no pão de gergelim.", preco: 42, foto: "/hamburgueria/assets/fotos/brasa-duplo.webp" },
+          { id: "fumaca", nome: "Fumaça", texto: "Smash de 150 g, bacon crocante, meia cura e maionese defumada.", preco: 39, foto: "/hamburgueria/assets/fotos/fumaca.webp" },
+          { id: "classico", nome: "Clássico da Casa", texto: "Smash de 150 g, cheddar, alface, tomate e molho da casa.", preco: 34, foto: "/hamburgueria/assets/fotos/classico.webp" },
+        ] },
+        { id: "porcoes", nome: "Porções", itens: [
+          { id: "fritas-casa", nome: "Fritas da Casa", texto: "Batatas crocantes, sal de ervas e maionese da casa.", preco: 19 },
+          { id: "fritas-brasa", nome: "Fritas Brasa", texto: "Batatas fritas com cheddar cremoso e bacon crocante.", preco: 27 },
+        ] },
+        { id: "bebidas", nome: "Bebidas", itens: [
+          { id: "mate", nome: "Mate com limão", texto: "Chá-mate gelado, limão fresco e gelo.", preco: 12 },
+          { id: "soda", nome: "Soda de maracujá", texto: "Maracujá, água com gás e limão.", preco: 14 },
+        ] },
+        { id: "sobremesas", nome: "Sobremesas", itens: [
+          { id: "casquinha", nome: "Casquinha de baunilha", texto: "Sorvete de baunilha batido, em casquinha crocante.", preco: 12 },
+          { id: "brownie", nome: "Brownie de chapa", texto: "Chocolate meio amargo, aquecido na chapa, com sorvete de baunilha.", preco: 22 },
+        ] },
+      ],
+      chapa: {
+        imagem: "/hamburgueria/assets/fotos/chapa.webp",
+        etapas: [
+          ["Carne de 180 g", "O disco alto é moldado na casa e vai inteiro à grelha quente."],
+          ["Fogo direto", "O calor da brasa sela a superfície da carne e forma a crosta."],
+          ["Cebola dourada", "A cebola cozinha até ficar macia. Entra com tomate e picles no pão de gergelim tostado."],
+        ],
+      },
+      galeria: [
+        { foto: "/hamburgueria/assets/fotos/casa.webp", alt: "Balcão de madeira escura e cozinha aberta do salão" },
+        { foto: "", reserva: "/hamburgueria/assets/fotos/salao-balcao-reserva.webp", alt: "Balcão de retirada com bandeja forrada por papel-manteiga" },
+        { foto: "", reserva: "/hamburgueria/assets/fotos/salao-fachada-reserva.webp", alt: "Fachada envidraçada e iluminada ao anoitecer" },
+        { foto: "", reserva: "/hamburgueria/assets/fotos/salao-mesa-reserva.webp", alt: "Fritas e uma soda de maracujá servidas à mesa" },
+      ],
+      duvidas: [
+        ["Precisa reservar?", "O salão atende por ordem de chegada. Para grupos maiores, consulte a casa antes de sair."],
+        ["Como funciona o delivery?", "Escolha o item e a opção Entrega. Na demonstração, você vê a mensagem pronta e o valor dos itens."],
+        ["Tem opção vegetariana?", "As Fritas da Casa são a opção sem carne deste cardápio. A cozinha trabalha com utensílios e equipamentos compartilhados."],
+        ["Crianças podem ir ao salão?", "Sim. O salão atende famílias durante todo o horário de funcionamento."],
+        ["Quais formas de pagamento são aceitas?", "Na operação ilustrada, Pix, débito e crédito no balcão. A demonstração não solicita pagamento."],
+        ["Até onde é feita a entrega?", "A área ilustrada cobre Pinheiros e arredores. A cobertura e a taxa dependem do endereço."],
+      ],
+      midiaFlow: {
+        abertura: { fracao: 0.172, segundos: 1.6 },
+        arquivos: ["cena/cena.mp4", "cena/cena-retrato-leve.mp4", "cena/cena-final.avif", "cena/cena-final-retrato.avif"],
+        mediaVertical: "(max-width: 900px)",
+      },
+    };
+  </script>
+  <script defer src="/hamburgueria/assets/cena-video.js"></script>
+  <script defer src="/hamburgueria/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="site-header"></div>
+  <main id="conteudo" tabindex="-1"></main>
+  <div id="site-footer"></div>
+  <div id="site-controls"></div>
+  <noscript>
+    <style>.skip-link{display:none}</style>
+    <section class="noscript wrap">
+      <h1>Hambúrguer na brasa em Pinheiros</h1>
+      <p>Brasa Burger Club, uma hamburgueria demonstrativa de São Paulo. Ative o JavaScript para navegar pelo cardápio e simular um pedido.</p>
+      <img src="/hamburgueria/assets/fotos/duplo-destaque.webp" alt="Brasa de Cebola com carne alta, cebola dourada e pão de gergelim">
+    </section>
+  </noscript>
+</body>
+</html>
