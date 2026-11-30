@@ -17,12 +17,16 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabeca"><div class="wrap topo">
   <a class="marca" href="#hero" aria-label="Domenica Pizzeria, início">Domenica<span>pizzeria</span></a>
-  <nav id="nav" aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a href="#forno">O forno</a><a href="#visite">Visite</a></nav>
+  <nav id="nav" aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a href="#selecao">Mesa para dois</a><a href="#forno">O forno</a><a href="#visite">Visite</a></nav>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
   <button type="button" class="btn pedido" data-pedido>Meu pedido<span class="contador"></span></button>
 </div></header>
 <main id="conteudo">
 <section id="hero" aria-labelledby="abertura-titulo">
+  <div class="hero-media">
+    <picture><source media="(max-width: 900px)" srcset="/pizzaria/assets/cena/cena-poster-retrato.webp"><img src="/pizzaria/assets/cena/cena-poster.webp" width="1000" height="1250" fetchpriority="high" alt="Margherita sobre a tábua, pronta para servir"></picture>
+    <canvas id="cena" aria-hidden="true"></canvas>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="local">Vila Mariana <span aria-hidden="true">/</span> São Paulo</p>
@@ -30,13 +34,7 @@
       <p class="intro">Massa de longa fermentação, borda tostada e uma mesa para dividir a pizza.</p>
       <div class="hero-actions"><a class="btn" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a><button id="abrir-filme" class="link-filme" type="button"><span class="play" aria-hidden="true">▶</span> Ver o filme</button></div>
     </div>
-    <figure class="filme">
-      <div class="hero-media">
-        <picture><source media="(max-width: 900px)" srcset="/pizzaria/assets/cena/cena-poster-retrato.webp"><img src="/pizzaria/assets/cena/cena-poster.webp" width="1000" height="1250" fetchpriority="high" alt="Margherita sobre a tábua, pronta para servir"></picture>
-        <canvas id="cena" aria-hidden="true"></canvas>
-      </div>
-      <figcaption><span>Margherita da casa</span><span data-cena-timeline hidden><span class="cue">Role para servir ↓</span><span class="trilho" role="progressbar" aria-label="Progresso do filme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-cena-progresso></i></span><button class="pause" data-cena-toggle hidden type="button">Pausar animação</button></span></figcaption>
-    </figure>
+    <div class="legenda-filme"><span>Margherita da casa</span><div data-cena-timeline hidden><span class="cue">Role para servir ↓</span><span class="trilho" role="progressbar" aria-label="Progresso do filme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-cena-progresso></i></span><button class="pause" data-cena-toggle hidden type="button">Pausar animação</button></div></div>
   </div>
 </section>
 <section id="cardapio" class="menu bloco" aria-labelledby="menu-titulo"><div class="wrap">
@@ -48,14 +46,42 @@
     </div>
   </div>
 </div></section>
-<section id="forno" class="forno" aria-labelledby="forno-titulo"><div class="wrap forno-grid">
-  <div><h2 id="forno-titulo">O tempo <br><em>da massa.</em></h2><p>A massa descansa por 48 horas. Na bancada, o pizzaiolo abre cada disco à mão e deixa as bordas mais altas. No forno quente, elas crescem e ganham as pintas tostadas da casa.</p></div>
-  <img src="/pizzaria/assets/forno.webp" width="1400" height="788" loading="lazy" alt="Pizzaiolo conduzindo a pizza da bancada para o forno com uma pá">
-</div></section>
+<section id="selecao" class="selecao bloco" aria-labelledby="selecao-titulo">
+  <div class="wrap mesa-grid">
+    <div class="mesa-copy">
+      <h2 id="selecao-titulo">Mesa para dois.</h2>
+      <p>Peça duas pizzas diferentes e troque uma fatia. A nossa dupla é a Margherita, fresca de manjericão, e a Diavola, com salame picante de bordas tostadas.</p>
+      <div class="comanda">
+        <div><span>Para abrir o apetite</span><strong>Focaccia de alecrim</strong></div>
+        <div><span>Do forno</span><strong>Margherita e Diavola</strong></div>
+        <div><span>Duas colheres</span><strong>Tiramisù para dividir</strong></div>
+      </div>
+      <div class="mesa-acao"><button type="button" class="btn" id="adicionar-selecao" hidden>Adicionar seleção</button><span id="preco-selecao"></span></div>
+    </div>
+    <div class="mesa-fotos">
+      <figure class="foto-principal"><img src="/pizzaria/assets/diavola.webp" width="1300" height="731" loading="lazy" alt="Uma mão levanta uma fatia de pizza com salame tostado"><figcaption>Diavola</figcaption></figure>
+      <figure class="foto-menor"><img src="/pizzaria/assets/focaccia.webp" width="650" height="1156" loading="lazy" alt="Focaccia dourada cortada em quadrados"><figcaption>Focaccia</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="forno" class="forno bloco" aria-labelledby="forno-titulo">
+  <div class="wrap">
+    <div class="forno-intro"><h2 id="forno-titulo">O tempo <em>da massa.</em></h2><p>A pizza que chega à mesa hoje começou há dois dias. Depois da espera, bastam as mãos do pizzaiolo e o calor da pedra.</p></div>
+    <ol class="processo">
+      <li><img src="/pizzaria/assets/bancada.webp" width="640" height="1138" loading="lazy" alt="Pizzaiolo trabalhando na bancada da casa"><h3>O descanso</h3><p>Farinha, água, sal e fermento. A massa descansa por 48 horas e forma as bolhas que depois aparecem na borda.</p></li>
+      <li><img src="/pizzaria/assets/forno.webp" width="1400" height="788" loading="lazy" alt="Pizza aberta à mão, com os ingredientes espalhados até a borda"><h3>A abertura</h3><p>Os dedos empurram o ar do centro para fora. O miolo fica fino para receber uma concha de molho e a mozzarella.</p></li>
+      <li><img src="/pizzaria/assets/borda-no-forno.webp" width="850" height="478" loading="lazy" alt="Borda da pizza crescendo e dourando dentro do forno"><h3>A fornada</h3><p>O pizzaiolo gira o disco na pedra para dourar por igual. Quando a borda ganha pintas escuras, é hora de fatiar.</p></li>
+    </ol>
+  </div>
+</section>
 <section id="visite" class="visite bloco" aria-labelledby="visite-titulo"><div class="wrap visita-grid">
   <img src="/pizzaria/assets/salao.webp" width="1200" height="800" loading="lazy" alt="Mesa de pizzaria com toalha xadrez vermelha e duas cadeiras de madeira">
   <div><h2 id="visite-titulo">À <em>mesa.</em></h2><p class="bairro">Vila Mariana, São Paulo</p>
     <dl><div><dt>Terça a quinta</dt><dd>18h — 22h30</dd></div><div><dt>Sexta e sábado</dt><dd>18h — 23h30</dd></div><div><dt>Domingo</dt><dd>18h — 22h</dd></div><div><dt>Segunda</dt><dd>Fechado</dd></div></dl>
+    <div class="perguntas">
+      <details><summary>Quais pizzas são vegetarianas?</summary><p>A Margherita leva tomate e manjericão. A Funghi combina cogumelos e tomilho, e a Bianca leva ricota e raspas de limão. As três levam queijo. A Caponata combina berinjela, azeitonas e alcaparras.</p></details>
+      <details><summary>O que pedir para dividir?</summary><p>A focaccia vem em pedaços para o centro da mesa. Para duas pessoas, a sugestão da casa combina a entrada, duas pizzas de 30 cm e um tiramisù.</p><a class="texto-link" href="#selecao">Conhecer a seleção para dois ↗</a></details>
+    </div>
     <a class="texto-link" href="https://www.google.com/maps/search/?api=1&amp;query=Vila+Mariana+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver bairro no mapa ↗</a>
   </div>
 </div></section>

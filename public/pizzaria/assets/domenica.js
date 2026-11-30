@@ -9,7 +9,9 @@ const cardapio = {
     ["Calabresa", "Linguiça calabresa fatiada, cebola roxa e orégano.", 58],
     ["Funghi", "Cogumelos salteados, mozzarella, tomilho e parmesão.", 62],
     ["Diavola", "Salame picante, molho de tomate e fior di latte.", 64],
-    ["Bianca", "Ricota, mozzarella, raspas de limão-siciliano e alecrim.", 59]
+    ["Bianca", "Ricota, mozzarella, raspas de limão-siciliano e alecrim.", 59],
+    ["Caponata", "Berinjela assada, azeitonas, alcaparras e molho de tomate.", 57],
+    ["Salsiccia", "Linguiça fresca, mozzarella e folhas de sálvia.", 65]
   ],
   entradas: [
     ["Focaccia", "Massa alta de fermentação lenta, alecrim e sal grosso.", 24],
@@ -96,6 +98,20 @@ function mostrarGrupo(grupo) {
   document.querySelectorAll("[data-grupo]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.grupo===grupo)));
 }
 
+// A seleção usa os mesmos itens e preços do cardápio para manter os subtotais da sacola.
+const nomesDaSelecao = ["Focaccia", "Margherita", "Diavola", "Tiramisù"];
+const itensDoCardapio = Object.values(cardapio).flat();
+const selecao = nomesDaSelecao.map(nome => itensDoCardapio.find(item => item[0] === nome));
+if (selecao.every(Boolean)) {
+  const adicionarSelecao = document.querySelector("#adicionar-selecao");
+  document.querySelector("#preco-selecao").textContent = reais.format(selecao.reduce((total,item) => total + item[2], 0));
+  adicionarSelecao.hidden = false;
+  adicionarSelecao.addEventListener("click", () => {
+    for (const item of selecao) cesta.set(item, (cesta.get(item) || 0) + 1);
+    atualizarCesta();
+    pedido.showModal();
+  });
+}
 document.querySelectorAll("[data-grupo]").forEach(b => b.addEventListener("click",() => mostrarGrupo(b.dataset.grupo)));
 document.querySelector("[data-pedido]").addEventListener("click",() => {atualizarCesta(); pedido.showModal();});
 document.querySelector("#voltar-cardapio").addEventListener("click",() => {
